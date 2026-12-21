@@ -1,118 +1,361 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Green Leaf - Vegetarian Restaurant</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="theme-color" content="#0F4D32">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="images/app-icon.svg" type="image/svg+xml">
+    <meta name="description" content="Order fresh South Indian vegetarian favourites from Green Leaf. Choose delivery, takeaway, or dine-in.">
+    <title>Green Leaf — Fresh South Indian Food Delivery</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=16">
 </head>
 
-<body>
+<body class="delivery-app" data-theme="light">
 
-    <!-- Header -->
-    <header>
-        <nav class="navbar">
-            <h1>🌿 Green Leaf</h1>
+    <div class="top-ribbon">
+        <div class="container ribbon-inner">
+            <span>100% PURE VEGETARIAN</span>
+            <span class="ribbon-dot" aria-hidden="true">•</span>
+            <span>Freshly prepared, just for you</span>
+            <span class="ribbon-dot" aria-hidden="true">•</span>
+            <span>Free delivery on orders above ₹299</span>
+        </div>
+    </div>
 
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#menu">Menu</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
+    <header class="site-header" id="siteHeader">
+        <nav class="navbar container" aria-label="Primary Navigation">
+            <a href="#home" class="brand-lockup" aria-label="Green Leaf Home">
+                <span class="brand-crest" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.7" />
+                        <circle cx="24" cy="24" r="18.5" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 2.5" stroke-opacity="0.55" />
+                        <path d="M24 10C18.5 16.5 16 22.5 16 27.5C16 32.2 19.6 36 24 36C28.4 36 32 32.2 32 27.5C32 22.5 29.5 16.5 24 10Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+                        <path d="M24 14V37M24 22L28.5 18.5M24 27L19.5 23.5M24 31L28 28" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">GREEN LEAF</span>
+                    <span class="brand-sub">Fresh South Indian · Pure Veg</span>
+                </span>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#menu" class="nav-link">Order Food</a></li>
+                <li><a href="#offers" class="nav-link">Offers</a></li>
+                <li class="mobile-only-link"><a href="#" class="nav-link" id="mobileTrackLink">Track My Order</a></li>
+                <li class="mobile-only-link hidden" id="mobileInstallItem"><a href="#" class="nav-link" id="mobileInstallLink">Install Green Leaf App</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="track-trigger hidden" id="pwaInstallBtn">Install App</button>
+                <button type="button" class="track-trigger" id="openTrackBtn" aria-label="Track your order">Track Order</button>
+                <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open order tray">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-label">Order Tray</span>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button type="button" class="theme-toggle" id="themeToggleBtn" aria-label="Switch to dark mode" title="Switch to dark mode">
+                    <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                    </svg>
+                    <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+                    </svg>
+                </button>
+                <a href="#menu" class="btn btn-gold nav-reserve-btn">Order Now</a>
+                <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <!-- Home Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h2>Welcome to Green Leaf</h2>
-            <p>Fresh, Healthy & Delicious Vegetarian Food</p>
-            <a href="#menu" class="hero-btn">Explore Menu</a>
+    <main>
+
+        <section id="home" class="delivery-hero">
+            <div class="container delivery-hero-grid">
+                <div class="delivery-hero-copy">
+                    <div class="delivery-kicker"><span></span> PURE VEG · FRESHLY PREPARED</div>
+                    <h1>South Indian comfort,<br><em>delivered fresh.</em></h1>
+                    <p>Hot idli, crispy dosa and homestyle meals—made fresh when you order.</p>
+                    <form class="delivery-search" id="heroSearchForm">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="11" cy="11" r="7"></circle>
+                            <path d="m16 16 4 4"></path>
+                        </svg>
+                        <input type="search" id="menuSearchInput" placeholder="Search for dosa, idli, meals..." aria-label="Search dishes">
+                        <button type="submit">Find food</button>
+                    </form>
+                    <div class="delivery-highlights">
+                        <span><strong>100%</strong> vegetarian</span>
+                        <span><strong>Fresh</strong> to order</span>
+                        <span><strong>3 ways</strong> to enjoy</span>
+                    </div>
+                </div>
+                <div class="delivery-hero-art">
+                    <img src="images/hero-feast.jpg" alt="A freshly prepared South Indian vegetarian feast">
+                    <div class="hero-delivery-card">
+                        <span class="hero-delivery-icon" aria-hidden="true">✓</span>
+                        <span><strong>₹0 delivery fee</strong><small>on orders above ₹299</small></span>
+                    </div>
+                    <span class="hero-veg-badge">100% PURE VEG</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="category-section" aria-labelledby="categoryTitle">
+            <div class="container">
+                <div class="delivery-section-heading">
+                    <div>
+                        <span class="delivery-eyebrow">WHAT ARE YOU CRAVING?</span>
+                        <h2 id="categoryTitle">Explore by category</h2>
+                    </div>
+                    <a href="#menu" class="delivery-text-link">View menu <span aria-hidden="true">→</span></a>
+                </div>
+                <div class="category-rail" role="tablist" aria-label="Food categories">
+                    <button type="button" class="tab-btn category-tile active" data-category="all" role="tab" aria-selected="true">
+                        <span class="category-image"><img src="images/hero-feast.jpg" alt=""></span><strong>All dishes</strong>
+                    </button>
+                    <button type="button" class="tab-btn category-tile" data-category="tiffins" role="tab" aria-selected="false">
+                        <span class="category-image"><img src="images/dish-idli.jpg" alt=""></span><strong>Breakfast</strong>
+                    </button>
+                    <button type="button" class="tab-btn category-tile" data-category="meals" role="tab" aria-selected="false">
+                        <span class="category-image"><img src="images/hero-feast.jpg" alt=""></span><strong>Meals</strong>
+                    </button>
+                    <button type="button" class="tab-btn category-tile" data-category="snacks" role="tab" aria-selected="false">
+                        <span class="category-image"><img src="images/dish-snacks.jpg" alt=""></span><strong>Snacks</strong>
+                    </button>
+                    <button type="button" class="tab-btn category-tile" data-category="elixirs" role="tab" aria-selected="false">
+                        <span class="category-image"><img src="images/about-heritage.jpg" alt=""></span><strong>Drinks</strong>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="offers" class="delivery-offer-section">
+            <div class="container">
+                <div class="delivery-offer-card">
+                    <div class="delivery-offer-icon" aria-hidden="true">₹</div>
+                    <div>
+                        <span class="delivery-eyebrow">A LITTLE SOMETHING EXTRA</span>
+                        <h2>Free delivery on orders above ₹299</h2>
+                        <p>Add your favourites to the tray and enjoy freshly prepared food at home.</p>
+                    </div>
+                    <a href="#menu" class="btn btn-emerald">Order now <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu" class="menu-section delivery-menu">
+            <div class="container">
+                <div class="delivery-section-heading menu-heading">
+                    <div>
+                        <span class="delivery-eyebrow">MADE FRESH FOR YOU</span>
+                        <h2>Popular dishes</h2>
+                        <p>Good food, made to order. Choose a favourite to get started.</p>
+                    </div>
+                </div>
+
+                <div class="menu-controls delivery-menu-controls">
+                    <div class="menu-search-wrap">
+                        <label class="chef-toggle">
+                            <input type="checkbox" id="chefSpecialOnly">
+                            <span>Chef's picks</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+
+                <div class="menu-empty hidden" id="menuEmptyState">
+                    <p>No dishes match that search. Try another dish or category.</p>
+                    <button type="button" class="btn btn-emerald" id="resetFiltersBtn">Show all dishes</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contact" class="delivery-footer">
+        <div class="container delivery-footer-inner">
+            <a href="#home" class="brand-lockup" aria-label="Green Leaf home">
+                <span class="brand-crest" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="1.4" />
+                        <path d="M24 10C18.5 16.5 16 22.5 16 27.5C16 32.2 19.6 36 24 36C28.4 36 32 32.2 32 27.5C32 22.5 29.5 16.5 24 10Z" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.5" />
+                        <path d="M24 14V37M24 22L28.5 18.5M24 27L19.5 23.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" />
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">GREEN LEAF</span>
+                    <span class="brand-sub">Fresh South Indian · Pure Veg</span>
+                </span>
+            </a>
+            <p>Freshly prepared vegetarian favourites. Choose delivery, takeaway, or dine-in.</p>
+            <a href="orders.html">Open the local order board <span aria-hidden="true">→</span></a>
         </div>
-    </section>
-
-    <!-- Menu Section -->
-    <section id="menu" class="menu">
-
-        <h2>Our Special Menu</h2>
-        <p>Fresh, Delicious & Healthy Vegetarian Food</p>
-
-        <div class="menu-container">
-
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600" alt="Idli">
-                <h3>Soft Idli</h3>
-                <p>Soft and fluffy idli with chutney.</p>
-                <h4>₹40</h4>
-                <button onclick="placeOrder('Soft Idli', 40)">Order Now</button>
-            </div>
-
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1668236543090-82eba5ee5976?w=600" alt="Dosa">
-                <h3>Masala Dosa</h3>
-                <p>Crispy dosa with delicious potato masala.</p>
-                <h4>₹70</h4>
-                <button onclick="placeOrder('Masala Dosa', 70)">Order Now</button>
-            </div>
-
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1630383249896-424e482df921?w=600" alt="Pongal">
-                <h3>Ven Pongal</h3>
-                <p>Traditional South Indian breakfast.</p>
-                <h4>₹50</h4>
-                <button onclick="placeOrder('Ven Pongal', 50)">Order Now</button>
-            </div>
-
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600" alt="Meals">
-                <h3>South Indian Meals</h3>
-                <p>Complete vegetarian traditional meals.</p>
-                <h4>₹120</h4>
-                <button onclick="placeOrder('South Indian Meals', 120)">Order Now</button>
-            </div>
-
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600" alt="Juice">
-                <h3>Fresh Fruit Juice</h3>
-                <p>Fresh and refreshing fruit juice.</p>
-                <h4>₹60</h4>
-                <button onclick="placeOrder('Fresh Fruit Juice', 60)">Order Now</button>
-            </div>
-
-            <div class="food-card">
-                <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600" alt="Snacks">
-                <h3>Evening Snacks</h3>
-                <p>Delicious vegetarian evening snacks.</p>
-                <h4>₹50</h4>
-                <button onclick="placeOrder('Evening Snacks', 50)">Order Now</button>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <h2>About Green Leaf</h2>
-        <p>We serve fresh, healthy and delicious vegetarian food with love.</p>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <h2>Contact Us</h2>
-        <p>Green Leaf Vegetarian Restaurant</p>
-        <p>Phone: 9876543210</p>
-        <p>Email: greenleaf@example.com</p>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>© 2026 Green Leaf. All Rights Reserved.</p>
     </footer>
 
-    <script src="script.js"></script>
+    <!-- Slide-Over Order & Delivery Checkout Drawer -->
+    <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Your Order Tray" aria-hidden="true">
+        <div class="drawer-header">
+            <div>
+                <span class="drawer-eyebrow">APP ORDER &amp; DELIVERY</span>
+                <h3>Your Order Tray</h3>
+            </div>
+            <button type="button" class="icon-close" id="closeCartBtn" aria-label="Close order tray">&times;</button>
+        </div>
 
+        <div class="order-mode-switch" role="group" aria-label="Order Type">
+            <button type="button" class="mode-btn active" data-mode="Express Delivery">Delivery</button>
+            <button type="button" class="mode-btn" data-mode="Takeaway">Takeaway</button>
+            <button type="button" class="mode-btn" data-mode="Dine-In">Dine-In</button>
+        </div>
+
+        <div class="drawer-scroll-content">
+            <div class="drawer-body" id="cartItemsContainer">
+                <!-- Populated via script.js -->
+            </div>
+
+            <div class="drawer-footer" id="cartFooter">
+                <div class="delivery-form-box">
+                    <div class="delivery-form-title">Customer &amp; Delivery Details</div>
+                    <div class="drawer-form-grid">
+                        <div class="drawer-field">
+                            <label for="orderCustomerName">Your Name *</label>
+                            <input type="text" id="orderCustomerName" autocomplete="name" placeholder="e.g., Bharathi" required>
+                        </div>
+                        <div class="drawer-field">
+                            <label for="orderCustomerPhone">Mobile Number *</label>
+                            <input type="tel" id="orderCustomerPhone" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile" required>
+                        </div>
+                    </div>
+
+                    <div class="drawer-field" id="deliveryAddressWrap">
+                        <label for="orderDeliveryAddress">Delivery Address *</label>
+                        <textarea id="orderDeliveryAddress" rows="2" autocomplete="street-address" placeholder="Door No, Street, Area, Landmark (e.g., 14 Luz Church Rd, Mylapore)"></textarea>
+                    </div>
+
+                    <div class="drawer-form-grid">
+                        <div class="drawer-field">
+                            <label for="orderPaymentMethod">Payment Preference</label>
+                            <select id="orderPaymentMethod">
+                            <option value="UPI (GPay / PhonePe)">UPI (pay at delivery)</option>
+                            <option value="Cash on Delivery">Cash on Delivery</option>
+                            <option value="Card at Restaurant">Card at Restaurant / Pickup</option>
+                            </select>
+                        </div>
+                        <div class="drawer-field">
+                            <label for="kitchenNote">Kitchen Note</label>
+                            <input type="text" id="kitchenNote" placeholder="Less spicy, Jain, extra chutney...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="summary-rows">
+                    <div class="summary-row">
+                        <span>Item Subtotal</span>
+                        <span id="cartSubtotal">₹0</span>
+                    </div>
+                    <div class="summary-row" id="deliveryFeeRow">
+                        <span>Delivery Partner Fee <small id="freeDeliveryHint">(Free above ₹299)</small></span>
+                        <span id="cartDeliveryFee">₹0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Hospitality &amp; GST (5%)</span>
+                        <span id="cartTax">₹0</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Grand Total</span>
+                        <span id="cartTotal">₹0</span>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-gold btn-full" id="checkoutBtn">Place Order Now</button>
+                <p class="local-mode-note">Standalone demo: orders are saved only in this browser. No payment is processed.</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Mobile Sticky Bottom Checkout Bar (App-like experience on phone) -->
+    <div class="mobile-cart-bar hidden" id="mobileCartBar">
+        <div class="mobile-cart-info">
+            <strong id="mobileCartCountText">0 Items</strong>
+            <span id="mobileCartTotalText">₹0 · Express Delivery</span>
+        </div>
+        <button type="button" class="btn btn-gold mobile-cart-cta" id="mobileOpenCartBtn">View Tray &amp; Order →</button>
+    </div>
+
+    <!-- Confirmation & Live Delivery Tracker Modal -->
+    <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-card">
+            <button type="button" class="icon-close modal-close" id="closeModalBtn" aria-label="Close dialog">&times;</button>
+            <div class="modal-crest" aria-hidden="true">✓</div>
+            <span class="modal-eyebrow" id="modalEyebrow">CONFIRMATION</span>
+            <h3 id="modalTitle">Order Confirmed</h3>
+            <p class="modal-subtitle" id="modalSubtitle"></p>
+
+            <!-- 4-Step Live Delivery Tracker (shown for orders) -->
+            <div class="delivery-tracker hidden" id="liveOrderTracker">
+                <div class="tracker-steps" id="trackerSteps">
+                    <div class="tracker-step" data-step="CONFIRMED"><span>1</span><small>Confirmed</small></div>
+                    <div class="tracker-step" data-step="PREPARING"><span>2</span><small>Preparing</small></div>
+                    <div class="tracker-step" data-step="OUT_FOR_DELIVERY"><span>3</span><small>On the Way</small></div>
+                    <div class="tracker-step" data-step="DELIVERED"><span>4</span><small>Delivered</small></div>
+                </div>
+                <div class="tracker-rider-card hidden" id="trackerRiderCard"></div>
+                <p class="tracker-live-note" id="trackerLiveNote">Order status is saved in this browser.</p>
+                <div class="tracker-actions-row">
+                    <button type="button" class="tracker-mini-btn" id="trackerAdvanceBtn">Advance Demo Order Step →</button>
+                    <a href="orders.html" class="tracker-mini-link">Open Kitchen Board</a>
+                </div>
+            </div>
+
+            <div class="modal-details" id="modalDetails"></div>
+            <button type="button" class="btn btn-emerald btn-full" id="modalDoneBtn">Continue Exploring</button>
+        </div>
+    </div>
+
+    <!-- Track Order Lookup Modal -->
+    <div class="modal-backdrop" id="trackModal" role="dialog" aria-modal="true" aria-labelledby="trackModalTitle" aria-hidden="true">
+        <div class="modal-card">
+            <button type="button" class="icon-close modal-close" id="closeTrackModalBtn" aria-label="Close tracker">&times;</button>
+            <div class="modal-crest" aria-hidden="true">🛵</div>
+            <span class="modal-eyebrow">ORDER TRACKER</span>
+            <h3 id="trackModalTitle">Track Your Delivery</h3>
+            <p class="modal-subtitle">Enter your order reference (e.g. GL-482910) or select an order saved in this browser.</p>
+
+            <form class="track-search-form" id="trackSearchForm">
+                <input type="text" id="trackRefInput" placeholder="Enter Order ID (e.g. GL-123456)" required>
+                <button type="submit" class="btn btn-gold">Track</button>
+            </form>
+
+            <div class="recent-orders-list" id="recentOrdersList"></div>
+        </div>
+    </div>
+
+    <!-- Subtle Floating Toast Container -->
+    <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js?v=11"></script>
 </body>
+
 </html>

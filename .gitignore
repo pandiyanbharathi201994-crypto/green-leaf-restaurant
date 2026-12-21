@@ -1,0 +1,11 @@
+target/
+data/
+*.log
+.DS_Store
+
+# Eclipse IDE files
+.settings/
+.classpath
+.project
+.factorypath
+bin/

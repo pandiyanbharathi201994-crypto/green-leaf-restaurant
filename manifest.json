@@ -1,0 +1,20 @@
+{
+  "id": "./index.html",
+  "name": "Green Leaf — Order & Delivery",
+  "short_name": "Green Leaf",
+  "description": "Order pure vegetarian South Indian delicacies for Express Delivery, Takeaway, or Dine-In.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF8F2",
+  "theme_color": "#0F4D32",
+  "icons": [
+    {
+      "src": "images/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
